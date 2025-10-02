@@ -98,6 +98,20 @@ def cmd_run_with_count(count_arg: int, command: str, win_id: int,
 
 
 @cmdutils.register()
+@cmdutils.argument('win_id', value=cmdutils.Value.win_id)
+def cmd_if_count(win_id: int, count: int = None) -> None:
+    """Execute tab-focus [count] or tab-next without count given
+
+    Args:
+        count: The tab index to focus. If not given `tab-next` command will be run.
+    """
+    if count:
+        runners.CommandRunner(win_id).run(f"tab-focus {count}")
+    else:
+        runners.CommandRunner(win_id).run("tab-next")
+
+
+@cmdutils.register()
 def clear_messages() -> None:
     """Clear all message notifications."""
     message.global_bridge.clear_messages.emit()
